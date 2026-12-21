@@ -158,6 +158,30 @@ h1{letter-spacing:.001em}
 @media(min-width:1041px){.hero{padding-top:clamp(64px,6.5vw,104px);padding-bottom:clamp(90px,7.2vw,116px)}}
 @media(min-width:761px) and (max-width:940px){.sample{min-width:178px}.sample strong{font-size:13px}.copy{max-width:89%}.hero{padding-bottom:60px}}
 @media(max-width:760px){#waves{top:62%;height:31%;width:135%;left:-19%}.meta{font-size:11px}.note{font-size:12px}.hint{bottom:-50px}}
+
+.launch{background:linear-gradient(105deg,#ffce87,#ffb75d);color:#222517;display:flex;justify-content:center;align-items:center;gap:13px;font-size:15px;line-height:1.3;font-weight:800;min-height:46px;padding:9px 12px;text-align:center}
+.launch svg{width:18px;height:18px;stroke-width:2.2}
+.launch time{background:#212a1a;color:#ffe3b1;padding:4px 9px;border-radius:4px;font:700 16px/1.1 monospace;letter-spacing:1px}
+.heroPrice{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.heroPrice strong{font:400 46px/1.15 Display,Impact,sans-serif;color:var(--ivory)}
+.heroPrice span{font-size:14px;line-height:1.4;color:#d1d2c4;border-left:1px solid #fff3;padding-left:15px;font-weight:600}
+.hero .copy{margin:16px 0 21px}
+.offer{background:radial-gradient(ellipse at 25% 130%,#475629,#26341d 60%,#182116);border-top:1px solid #b9c38244}
+.offerIn{grid-template-columns:1.24fr 1fr;gap:7%;padding:72px 0}
+.offer h2{font-size:clamp(54px,6.6vw,100px);letter-spacing:-.025em;margin:20px 0}
+.offer .eyebrow{color:#ffbf70}
+.offer .price{padding:clamp(24px,3vw,46px);background:#f9f2d9;color:#1a2416;border:0;box-shadow:0 15px 38px #0002;border-radius:18px;text-align:left}
+.price .mono{color:#556137;font-size:12px;letter-spacing:1.3px}
+.cost{display:flex;gap:10px;align-items:baseline;margin:15px 0 10px}
+.cost strong{font-size:clamp(64px,6.4vw,100px);letter-spacing:-.03em}
+.cost span,.offer .price p,.price small{color:#40492f}
+.offer .price p{line-height:1.55}
+.price .btn{width:100%;font-size:16px;margin:20px 0 12px}
+.price small{text-align:center;font-size:12px;line-height:1.5}
+@media(min-width:761px){.hero{padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(48px,5vw,86px)}header{height:78px}}
+@media(max-width:940px){.offerIn{gap:4%}.price .btn{font-size:14px}.heroPrice strong{font-size:39px}}
+@media(max-width:760px){.launch{gap:7px;font-size:13px}.heroPrice{justify-content:center;margin-bottom:18px}.heroPrice span{text-align:left;font-size:13px}.hero{padding-top:30px}.offerIn{padding:48px 0;grid-template-columns:1fr;gap:26px}.offer h2{font-size:clamp(46px,12vw,72px)}.price .btn{font-size:15px}.offer .price{padding:25px}.hero .copy{margin:14px auto 18px}}
+@media(max-width:400px){.launch{font-size:12px}.launch svg:last-child{display:none}.launch time{font-size:13px}.offer .eyebrow{font-size:10px;letter-spacing:1px}.price .btn{font-size:14px}}
 </style>
 
 </head>
@@ -171,7 +195,9 @@ h1{letter-spacing:.001em}
 <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 4l9-1.2v8.4H2zm10.5-1.4L23 1v10.2H12.5zM2 12.8h9v8.4L2 20zm10.5 0H23V23l-10.5-1.6z"/></symbol>
 </defs></svg>
-<div class="dark" id="inicio">
+<div id="inicio"></div>
+<a class="launch" href="#licenca" id="launch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="launchText">Vendas abertas · Garanta sua licença anual</span><time id="clock" hidden></time><svg aria-hidden="true"><use href="#arr"/></svg></a>
+<div class="dark">
 <svg id="waves" aria-hidden="true" viewBox="0 0 1400 500" preserveAspectRatio="none"><defs><linearGradient id="shimmer" x1="0%" x2="100%"><stop stop-color="#d7d58a" stop-opacity=".25"/><stop offset=".1" stop-color="#bbc781" stop-opacity=".01"/><stop offset=".32" stop-color="#bbc781" stop-opacity=".01"/><stop offset=".47" stop-color="#cfdc84" stop-opacity=".45"/><stop offset="1" stop-color="#ffd184" stop-opacity=".51"/></linearGradient></defs><g stroke="url(#shimmer)" stroke-width=".85" id="strand"></g></svg>
 <header class="wrap"><a class="logo" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiAzNiIgZmlsbD0iI2VlYWQ1OSI+PHBhdGggZD0iTTggM2g5TDkgMzNIMHptMTMgMGg5bC04IDMwaC05em0xMyAwaDlsLTggMzBoLTl6Ii8+PHBhdGggZD0iTTEwIDNoMzRxNyAwIDUgOGwtNCAxNHEtMSA0IDUgMmwtMiA2SDM5cS01IDAtMy03bDQtMTUtMzMgMFoiLz48L3N2Zz4K" width="42" height="33" alt="">Maletomp</a>
 <nav aria-label="Principal"><a href="#produto">O plugin</a><a href="#ouvir">Demonstração</a><a href="#licenca">Licença · R$ 75/ano</a><a href="#duvidas">Dúvidas</a></nav>
@@ -181,8 +207,9 @@ h1{letter-spacing:.001em}
 <div class="eyebrow"><i></i> Compressor de áudio</div>
 <h1>Maletomp</h1>
 <p class="serif">O calor da válvula na sua mix.</p>
-<p class="copy">Inspirado no compressor valvulado que construímos em estúdio. Dê corpo à voz, à guitarra e à bateria com um ataque que acelera até 10 vezes ao girar o COMP.</p>
-<div class="controls"><a class="btn amber" href="#licenca">Ver licença anual <svg><use href="#arr"/></svg></a><a class="btn outline" href="#ouvir" id="hear"><svg><use href="#play"/></svg>Ouvir demo</a></div>
+<p class="copy">Dê corpo à voz, à guitarra e à bateria com o som do nosso compressor valvulado. Ao girar o COMP, o ataque acelera até 10 vezes.</p>
+<div class="heroPrice"><strong>R$ 75</strong><span>por ano<br>até 2 computadores</span></div>
+<div class="controls"><a class="btn amber" id="heroBuy" href="https://pay.kiwify.com.br/60tV1DD">Assinar por R$ 75 <svg><use href="#external"/></svg></a><a class="btn outline" href="#ouvir" id="hear"><svg><use href="#play"/></svg>Ouvir demo</a></div>
 <div class="meta"><svg><use href="#win"/></svg> Windows 10 e 11 <b></b> VST3 <b></b> CLAP</div>
 </div>
 <div class="visual">
@@ -206,6 +233,18 @@ h1{letter-spacing:.001em}
 </div>
 <div class="note"><span id="info" role="status">Caixa sintetizada para demonstração. Compare o som com e sem compressão.</span> <button id="reset">Restaurar demo <span>↺</span></button></div>
 </section></div>
+<section id="licenca" class="offer texture">
+<div class="wrap offerIn">
+<div><div class="eyebrow"><i></i> Maletomp Plugin · Licença anual</div>
+<h2 id="offerTitle">Leve o Maletomp<br>para sua mix.</h2>
+<p id="offerBody">Assine hoje e use o compressor por 12 meses em até dois computadores. Ative uma vez e trabalhe offline durante o período pago.</p>
+<div class="tags"><span>Até 2 computadores</span><span>Uso offline</span><span>VST3 + CLAP</span></div></div>
+<div class="price"><div class="mono" id="offerStatus">Vendas abertas</div>
+<div class="cost"><strong>R$ 75</strong><span>/ ano</span></div>
+<p>Equivale a <b>R$ 6,25 por mês</b>.<br>Uma cobrança anual de R$ 75.</p>
+<a class="btn amber" id="buy" href="https://pay.kiwify.com.br/60tV1DD">Quero o Maletomp <svg><use href="#external"/></svg></a>
+<small id="saleState">Renovação anual até o cancelamento.</small></div>
+</div></section>
 <section id="como" class="paper texture">
 <div class="wrap detail">
 <div><div class="eyebrow"><i></i> Do hardware ao plugin</div><h2>Mais compressão.<br><em>Ataque mais rápido.</em></h2><p>O Maletomp nasceu como um compressor físico com redução de ganho na válvula. No plugin, o controle COMP também muda a velocidade de resposta. Gire para a direita e o ataque fica até dez vezes mais rápido.</p>
@@ -221,18 +260,13 @@ h1{letter-spacing:.001em}
 <div class="wrap details"><article><span class="mono">01 / GAIN</span><h3>Ganho de entrada</h3><p>Ajuste de −24 a +24 dB para definir quanto sinal chega ao compressor.</p></article>
 <article><span class="mono">02 / RELEASE</span><h3>Tempo de recuperação</h3><p>Escolha 75 ms para recuperar o ganho entre batidas ou 300 ms para uma transição mais suave.</p></article>
 <article><span class="mono">03 / BYPASS</span><h3>Compare de ouvido</h3><p>Acompanhe a redução de ganho no VU e volte ao som original com um clique.</p></article></div></section>
-<section id="licenca" class="offer texture">
-<div class="wrap offerIn"><div><div class="eyebrow"><i></i> Licença anual</div><h2>Maletomp Plugin</h2><p>Uma licença para até dois computadores Windows.</p>
-<div class="tags"><span>VST3 + CLAP</span><span>32 e 64 bits</span><span>Mono e estéreo</span></div></div>
-<div class="price"><div><strong>R$ 75</strong><span> / ano</span></div><a class="btn amber" id="buy" href="https://lisciel.com.br/membros/">Área de membros <svg><use href="#external"/></svg></a><small id="saleState">Vendas em breve. Já é assinante? Acesse sua conta.</small></div></div>
-</section>
 <section class="paper faq" id="duvidas"><div class="wrap faqIn">
 <div><div class="eyebrow"><i></i> Dúvidas frequentes</div><h2>Antes de instalar</h2></div>
 <div>
 <details><summary>O Maletomp funciona no meu programa?</summary><p>O Maletomp foi desenvolvido para Windows 10 e 11 em PCs Intel ou AMD com programas que aceitam efeitos VST3 ou CLAP. O instalador traz versões de 32 e 64 bits. Escolha 32 ou 64 bits conforme o programa de áudio. Esta versão não funciona no macOS nem em programas que exigem VST2 ou AAX.</p></details>
 <details><summary>Como instalo e encontro o plugin?</summary><p>Na área de membros, escolha seu sistema e baixe o instalador. Feche o programa de áudio, instale o plugin e importe a licença no aplicativo Ativar Maletomp. Reabra o programa e procure “Maletomp Studio” nos efeitos da pista. No REAPER, clique em FX. O instalador do Windows ainda não tem assinatura digital. Se o Windows bloquear a instalação, mantenha as proteções ativas.</p></details>
 
-<details><summary>Como funciona a licença anual?</summary><p>O plano anual custa R$ 75 por 12 meses para até dois computadores, com renovação anual até o cancelamento. Quando as vendas abrirem, confira as condições no checkout.</p></details>
+<details><summary>Como funciona a licença anual?</summary><p>O plano anual custa R$ 75 por 12 meses para até dois computadores, com renovação anual até o cancelamento. Confira as condições no checkout.</p></details>
 <details><summary>Posso usar o plugin sem internet?</summary><p>Sim. Para a versão licenciada, informe o código do computador em Minhas licenças na <a href="https://lisciel.com.br/membros/" target="_blank" rel="noopener">área de membros</a>. Importe o arquivo .mlt pelo aplicativo de ativação. A partir da RC2, uma ativação por computador permite usar o plugin offline até o fim do período anual pago. Após a renovação anual, gere e importe o novo arquivo. Você pode usar outro computador com internet para baixar o arquivo.</p></details>
 <details><summary>O que acontece com meu WAV na demonstração?</summary><p>O navegador processa localmente até 30 segundos de um arquivo WAV mono ou estéreo de até 64 MB. O arquivo não é enviado ao servidor. A demonstração usa o algoritmo do compressor e ajusta o volume para facilitar a comparação.</p></details>
 </div></div></section>
@@ -290,17 +324,63 @@ function render(src,g,t,quick,shortRel,dry){
 }
 
 'use strict';
-const checkoutURL = ''; // Inserir aqui o link confirmado da oferta anual na Kiwify.
 const $=s=>document.getElementById(s);
-function cta(a,url,text,icon){
- a.href=url;a.innerHTML=text+' <svg><use href="#'+icon+'"/></svg>'
+const checkoutURL = "https://pay.kiwify.com.br/60tV1DD";
+const opensAt = ""; // ISO 8601, com fuso explícito de Brasília
+function launchCampaign(){
+ if(!/^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9_-]+(?:\?.*)?$/.test(checkoutURL) )return;
+ if(!opensAt){
+  $('launchText').textContent='Vendas abertas · Garanta sua licença anual'
+  $('offerTitle').innerHTML='Leve o Maletomp<br>para sua mix.'
+  $('offerBody').textContent='Assine hoje e use o compressor por 12 meses em até dois computadores. Ative uma vez e trabalhe offline durante o período pago.'
+  $('offerStatus').textContent='Vendas abertas'
+  cta('heroBuy',checkoutURL,'Assinar por R$ 75','external')
+  cta('buy',checkoutURL,'Quero o Maletomp','external')
+  return
+ }
+ if(!/(Z|[+-]\d\d:\d\d)$/.test(opensAt))return;
+ const start=Date.parse(opensAt),end=start+86400000
+ if(!Number.isFinite(start))return
+ const format=t=>new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}).format(t)+' (Brasília)'
+ function cta(id,url,label,icon){const a=$(id);a.href=url;a.innerHTML=label+' <svg><use href="#'+icon+'"/></svg>'}
+ const pad=n=>String(n).padStart(2,'0')
+ let state=''
+ function render(){
+  const now=Date.now(),next=now<start?'soon':now<end?'live':'closed'
+  if(next==='live'){
+   const sec=Math.ceil((end-now)/1000)
+   $('clock').textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(pad).join(':')
+  }
+  if(next===state)return
+  state=next
+  $('clock').hidden=state!=='live'
+  if(state==='soon'){
+   $('launchText').textContent='Só 24h de vendas · '+format(start)
+   $('offerStatus').textContent='Abertura em '+format(start)
+   $('offerBody').textContent='De '+format(start)+' até '+format(end)+'. Garanta 12 meses de Maletomp para o seu estúdio.'
+  }else if(state==='live'){
+   $('launchText').textContent='Vendas abertas · Encerra em'
+   $('offerTitle').innerHTML='Garanta seu<br>Maletomp.'
+   $('offerBody').textContent='As vendas ficam abertas por apenas 24 horas. Assine até '+format(end)+' e use o plugin por 12 meses em até dois computadores.'
+   $('offerStatus').textContent='Vendas abertas por 24h'
+   cta('heroBuy',checkoutURL,'Assinar por R$ 75','external')
+   cta('buy',checkoutURL,'Quero o Maletomp','external')
+  }else{
+   $('launchText').textContent='Vendas encerradas'
+   $('offerTitle').innerHTML='Vendas<br>encerradas.'
+   $('offerBody').textContent='O prazo de 24 horas terminou. Quem já assinou pode acessar o plugin na área de membros.'
+   $('offerStatus').textContent='Oferta encerrada'
+   cta('heroBuy','#licenca','Ver detalhes','arr')
+   cta('buy','https://lisciel.com.br/membros/','Área de membros','external')
+  }
+ }
+ render();setInterval(render,1000);window.addEventListener('pageshow',render);document.addEventListener('visibilitychange',render)
+ for(const id of ['buy','heroBuy'])$(id).addEventListener('click',e=>{const was=state;render();if(was!==state)e.preventDefault()})
 }
-if(/^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9_-]+(?:\?.*)?$/.test(checkoutURL)){
- cta($('buy'),checkoutURL,'Assinar por R$ 75','external')
- $('saleState').textContent='Cobrança anual pela Kiwify. Renova até o cancelamento.'
- const faq=[...document.querySelectorAll('details')].find(d=>d.querySelector('summary').textContent.includes('anual'))
- faq.querySelector('p').textContent='A assinatura custa R$ 75 por ano para até dois computadores, com renovação anual até o cancelamento. Confira os detalhes no checkout da Kiwify.'
-}
+launchCampaign()
+$('buy').addEventListener('click',e=>{
+ if($('buy').getAttribute('href')==='#ouvir'){e.preventDefault();$('hear').click()}
+})
 const cv=$('panel'),ctx=cv.getContext('2d'),c=$('comp'),g=$('gain'),images=[];
 let ready=0,gr=0,dry=false,fast=false,shortRel=false
 function paint(){
