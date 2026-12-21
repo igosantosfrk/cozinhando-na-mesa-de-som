@@ -182,6 +182,14 @@ h1{letter-spacing:.001em}
 @media(max-width:940px){.offerIn{gap:4%}.price .btn{font-size:14px}.heroPrice strong{font-size:39px}}
 @media(max-width:760px){.launch{gap:7px;font-size:13px}.heroPrice{justify-content:center;margin-bottom:18px}.heroPrice span{text-align:left;font-size:13px}.hero{padding-top:30px}.offerIn{padding:48px 0;grid-template-columns:1fr;gap:26px}.offer h2{font-size:clamp(46px,12vw,72px)}.price .btn{font-size:15px}.offer .price{padding:25px}.hero .copy{margin:14px auto 18px}}
 @media(max-width:400px){.launch{font-size:12px}.launch svg:last-child{display:none}.launch time{font-size:13px}.offer .eyebrow{font-size:10px;letter-spacing:1px}.price .btn{font-size:14px}}
+
+#privacy{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+#marketingChoice{position:fixed;z-index:50;bottom:14px;left:50%;transform:translateX(-50%);width:min(790px,94%);background:#f8f4e4;color:#212919;border:1px solid #b7bba4;border-radius:14px;padding:15px 18px;box-shadow:0 8px 35px #0004;font-size:13px;line-height:1.45}
+#marketingChoice:not([hidden]){display:flex;align-items:center;gap:15px}
+#marketingChoice div{display:flex;gap:9px}
+#marketingChoice button{border:1px solid #394529;border-radius:7px;padding:10px 18px;color:#28351c;font-size:14px;font-weight:700}
+#marketingChoice button:hover{background:#e0e6d1}
+@media(max-width:670px){#marketingChoice:not([hidden]){display:block}#marketingChoice div{margin-top:10px}#marketingChoice button{flex:1}}
 </style>
 
 </head>
@@ -270,8 +278,8 @@ h1{letter-spacing:.001em}
 <details><summary>Posso usar o plugin sem internet?</summary><p>Sim. Para a versão licenciada, informe o código do computador em Minhas licenças na <a href="https://lisciel.com.br/membros/" target="_blank" rel="noopener">área de membros</a>. Importe o arquivo .mlt pelo aplicativo de ativação. A partir da RC2, uma ativação por computador permite usar o plugin offline até o fim do período anual pago. Após a renovação anual, gere e importe o novo arquivo. Você pode usar outro computador com internet para baixar o arquivo.</p></details>
 <details><summary>O que acontece com meu WAV na demonstração?</summary><p>O navegador processa localmente até 30 segundos de um arquivo WAV mono ou estéreo de até 64 MB. O arquivo não é enviado ao servidor. A demonstração usa o algoritmo do compressor e ajusta o volume para facilitar a comparação.</p></details>
 </div></div></section>
-<footer><div class="wrap"><a class="logo" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiAzNiIgZmlsbD0iI2VlYWQ1OSI+PHBhdGggZD0iTTggM2g5TDkgMzNIMHptMTMgMGg5bC04IDMwaC05em0xMyAwaDlsLTggMzBoLTl6Ii8+PHBhdGggZD0iTTEwIDNoMzRxNyAwIDUgOGwtNCAxNHEtMSA0IDUgMmwtMiA2SDM5cS01IDAtMy03bDQtMTUtMzMgMFoiLz48L3N2Zz4K" width="38" height="30" alt="">Maletomp</a><span>© Maletomp Studio</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
-<script>function parseWav(raw){
+<footer><div class="wrap"><a class="logo" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiAzNiIgZmlsbD0iI2VlYWQ1OSI+PHBhdGggZD0iTTggM2g5TDkgMzNIMHptMTMgMGg5bC04IDMwaC05em0xMyAwaDlsLTggMzBoLTl6Ii8+PHBhdGggZD0iTTEwIDNoMzRxNyAwIDUgOGwtNCAxNHEtMSA0IDUgMmwtMiA2SDM5cS01IDAtMy03bDQtMTUtMzMgMFoiLz48L3N2Zz4K" width="38" height="30" alt="">Maletomp</a><span>© Maletomp Studio</span><button id="privacy" type="button">Privacidade</button><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<aside id="marketingChoice" hidden aria-label="Preferências de privacidade"><p>Podemos usar o Pixel da Meta para medir visitas e personalizar anúncios? Você pode mudar sua escolha em Privacidade.</p><div><button id="noAds" type="button">Recusar</button><button id="yesAds" type="button">Aceitar</button></div></aside><script>function parseWav(raw){
  var v=new DataView(raw), i=12,fmt=0,n=0,sr=0,bits=0,stride=0,offset=0,size=0;
  function tag(j){return String.fromCharCode(v.getUint8(j),v.getUint8(j+1),v.getUint8(j+2),v.getUint8(j+3))}
  if(raw.byteLength<44||tag(0)!=='RIFF'||tag(8)!=='WAVE')throw Error("Escolha um WAV sem compressão.");
@@ -570,6 +578,48 @@ $('reset').onclick=()=>{++readId;stop(true);clearTimeout(changeTimer);source=hit
 c.value=18;position()
 const layout=()=>{source.bars=null;waves();waveform()}
 window.addEventListener('resize',layout);document.fonts.ready.then(layout);layout()
+
+;(()=>{
+ const id='409969490942884', key='lisciel.plugins.ads.v1'
+ const card=document.getElementById('marketingChoice')
+ const preferences=document.getElementById('privacy')
+ let enabled=false,loaded=false
+ function start(){
+  if(enabled)return
+  enabled=true
+  if(!loaded){
+   loaded=true
+   if(!window.fbq){
+    const q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)}
+    if(!window._fbq)window._fbq=q
+    q.push=q;q.loaded=true;q.version='2.0';q.queue=[]
+    const tag=document.createElement('script')
+    tag.async=true;tag.src='https://connect.facebook.net/en_US/fbevents.js'
+    document.head.append(tag)
+   }
+   window.fbq('set','autoConfig',false,id)
+   window.fbq('init',id)
+  }
+  window.fbq('consent','grant')
+  window.fbq('track','PageView')
+ }
+ function choose(value){
+  try{localStorage.setItem(key,value)}catch{}
+  card.hidden=true
+  if(value==='allow')start()
+  else if(enabled){enabled=false;window.fbq('consent','revoke')}
+ }
+ let value
+ try{value=localStorage.getItem(key)}catch{}
+ if(value==='allow')start()
+ else if(value!=='deny'&&!navigator.globalPrivacyControl)card.hidden=false
+ preferences.onclick=()=>{card.hidden=false;document.getElementById('noAds').focus()}
+ document.getElementById('noAds').onclick=()=>choose('deny')
+ document.getElementById('yesAds').onclick=()=>choose('allow')
+ window.addEventListener('storage',event=>{
+  if(event.key===key&&event.newValue==='deny'&&enabled){enabled=false;window.fbq('consent','revoke')}
+ })
+})()
 </script>
 <!--
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
