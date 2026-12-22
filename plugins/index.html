@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12160f">
 <title>Maletomp Plugin | Plugins ForestLab</title>
-<meta name="description" content="Conheça o Maletomp, compressor inspirado no nosso equipamento valvulado. Controle a dinâmica de vozes e instrumentos em VST3 e CLAP para Windows.">
+<meta name="description" content="Conheça o Maletomp, compressor inspirado no nosso equipamento valvulado. Controle a dinâmica de vozes e instrumentos em VST3 e CLAP para Windows e Linux (Ubuntu 22.04 de 64 bits).">
 <link rel="canonical" href="https://lisciel.com.br/plugins/">
 <meta property="og:title" content="Maletomp | O calor da válvula na sua mix">
-<meta property="og:description" content="Conheça o Maletomp, compressor de áudio inspirado no nosso equipamento valvulado. VST3 e CLAP para Windows.">
+<meta property="og:description" content="Conheça o Maletomp, compressor de áudio inspirado no nosso equipamento valvulado. VST3 e CLAP para Windows e Linux (Ubuntu 22.04 de 64 bits).">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://lisciel.com.br/plugins/">
@@ -167,6 +167,11 @@ h1{letter-spacing:.001em}
 #marketingChoice button{border:1px solid #394529;border-radius:7px;padding:10px 18px;color:#28351c;font-size:14px;font-weight:700}
 #marketingChoice button:hover{background:#e0e6d1}
 @media(max-width:670px){#marketingChoice:not([hidden]){display:block}#marketingChoice div{margin-top:10px}#marketingChoice button{flex:1}}
+.systems{font-size:14px;line-height:1.55;color:#e2e5cf;margin:0 0 17px}
+.systems b{display:block;font-size:clamp(16px,1.25vw,19px);font-weight:800;color:var(--lime)}
+.price .systems{margin:17px 0 0;padding-top:15px;border-top:1px solid #29361838;color:#40492f}
+.price .systems b{color:#243415}
+@media(max-width:400px){.systems{font-size:13px}.systems b{font-size:15px}}
 </style>
 
 </head>
@@ -194,8 +199,9 @@ h1{letter-spacing:.001em}
 <p class="serif">O calor da válvula na sua mix.</p>
 <p class="copy">Dê corpo à voz, à guitarra e à bateria com o som do nosso compressor valvulado. Ao girar o COMP, o ataque acelera até 10 vezes.</p>
 <div class="heroPrice"><strong>R$ 75</strong><span>por ano<br>até 2 computadores</span></div>
-<div class="controls"><a class="btn amber" id="heroBuy" href="https://pay.kiwify.com.br/60tV1DD">Assinar por R$ 75 <svg><use href="#external"/></svg></a></div>
-<div class="meta"><svg><use href="#win"/></svg> Windows 10 e 11 <b></b> VST3 <b></b> CLAP</div>
+<div class="systems" id="heroBuySystems"><b>Disponível apenas para Windows e Linux</b>Linux requer Ubuntu 22.04 de 64 bits.<br>Sem versão para macOS ou Pro Tools.</div>
+<div class="controls"><a class="btn amber" id="heroBuy" aria-describedby="heroBuySystems" href="https://pay.kiwify.com.br/60tV1DD">Assinar por R$ 75 <svg><use href="#external"/></svg></a></div>
+<div class="meta">Formatos <b></b> VST3 <b></b> CLAP</div>
 </div>
 <div class="visual">
 <div class="device">
@@ -217,7 +223,8 @@ h1{letter-spacing:.001em}
 <div class="price"><div class="mono" id="offerStatus">Vendas abertas</div>
 <div class="cost"><strong>R$ 75</strong><span>/ ano</span></div>
 <p>Equivale a <b>R$ 6,25 por mês</b>.<br>Uma cobrança anual de R$ 75.</p>
-<a class="btn amber" id="buy" href="https://pay.kiwify.com.br/60tV1DD">Quero o Maletomp <svg><use href="#external"/></svg></a>
+<div class="systems" id="buySystems"><b>Disponível apenas para Windows e Linux</b>Linux requer Ubuntu 22.04 de 64 bits.<br>Sem versão para macOS ou Pro Tools.</div>
+<a class="btn amber" id="buy" aria-describedby="buySystems" href="https://pay.kiwify.com.br/60tV1DD">Quero o Maletomp <svg><use href="#external"/></svg></a>
 <small id="saleState">Renovação anual até o cancelamento.</small></div>
 </div></section>
 <section id="como" class="paper texture">
@@ -238,7 +245,7 @@ h1{letter-spacing:.001em}
 <section class="paper faq" id="duvidas"><div class="wrap faqIn">
 <div><div class="eyebrow"><i></i> Dúvidas frequentes</div><h2>Antes de instalar</h2></div>
 <div>
-<details><summary>O Maletomp funciona no meu programa?</summary><p>O Maletomp foi desenvolvido para Windows 10 e 11 em PCs Intel ou AMD com programas que aceitam efeitos VST3 ou CLAP. O instalador traz versões de 32 e 64 bits. Escolha 32 ou 64 bits conforme o programa de áudio. Esta versão não funciona no macOS nem em programas que exigem VST2 ou AAX.</p></details>
+<details><summary>Quais sistemas e programas são compatíveis?</summary><p><b>Windows 10 e 11</b> em PCs Intel ou AMD. Escolha a versão de 32 ou 64 bits conforme o programa de áudio. Há também um instalador legado para Windows 7 SP1, 8 e 8.1 com Universal CRT atualizado.</p><p><b>Linux</b> com Ubuntu 22.04 de 64 bits (x86-64), em X11 ou XWayland.</p><p>O programa de áudio precisa aceitar VST3 ou CLAP. O Maletomp ainda não está disponível para macOS, Logic Pro, GarageBand ou Pro Tools (AAX).</p></details>
 <details><summary>Como instalo e encontro o plugin?</summary><p>Na área de membros, escolha seu sistema e baixe o instalador. Feche o programa de áudio, instale o plugin e importe a licença no aplicativo Ativar Maletomp. Reabra o programa e procure “Maletomp Studio” nos efeitos da pista. No REAPER, clique em FX. O instalador do Windows ainda não tem assinatura digital. Se o Windows bloquear a instalação, mantenha as proteções ativas.</p></details>
 
 <details><summary>Como funciona a licença anual?</summary><p>O plano anual custa R$ 75 por 12 meses para até dois computadores, com renovação anual até o cancelamento. Confira as condições no checkout.</p></details>
