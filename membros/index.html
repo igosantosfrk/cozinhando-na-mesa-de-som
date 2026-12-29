@@ -138,20 +138,14 @@ nav{grid-column:1/3;grid-row:2;justify-content:space-around;height:44px;gap:9px}
 
 #macNotice{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-height:90vh;max-height:90dvh;overflow:auto;padding:clamp(20px,5vw,32px);border:0;border-top:5px solid #ffb95d;border-radius:20px;background:#fffdf6;color:#172e22;text-align:left;box-shadow:0 22px 85px #0005;font:16px/1.48 system-ui,sans-serif;color-scheme:light}
 #macNotice::backdrop{background:rgba(9,20,14,.78)}
-#macNotice .macLabel{font:bold 12px/1.4 system-ui;letter-spacing:.12em;color:#774008;text-transform:uppercase}
-#macNotice h2{font:750 clamp(24px,5vw,30px)/1.1 system-ui;letter-spacing:-.04em;margin:12px 0;color:#172e22;text-transform:none}
-#macNotice p{font:inherit;letter-spacing:normal;margin:0 0 16px;color:inherit}
-#macNotice .macOK{background:#eef2e4;border-radius:10px;padding:12px 14px;font-size:15px}
+#macNotice h2{text-align:center;text-wrap:balance;outline:none;font:750 clamp(24px,5vw,30px)/1.1 system-ui;letter-spacing:-.04em;margin:0 0 22px;color:#172e22;text-transform:none}
 #macNotice button{display:block;box-sizing:border-box;width:100%;min-height:46px;height:auto;white-space:normal;padding:12px 10px;border:0;border-radius:10px;background:#1e422e;color:white;font:700 15px/1.35 system-ui;cursor:pointer}
 #macNotice #macDismiss{background:transparent;color:#264631;text-decoration:underline;margin-top:4px}
 #macNotice button:focus-visible{outline:3px solid #b8610a;outline-offset:2px}
 html:has(#macNotice[open]){overflow:hidden}
 </style>
-</head><body><dialog id="macNotice" aria-labelledby="macTitle" aria-describedby="macText macSystems">
-<div class="macLabel">Antes de baixar</div>
-<h2 id="macTitle" tabindex="-1" autofocus>Somente para Windows e Linux</h2>
-<p id="macText">Confira o sistema do computador em que você vai instalar o Maletomp.</p>
-<p class="macOK" id="macSystems"><strong>Windows</strong> 10 e 11 ou 7 SP1, 8 e 8.1 com Universal CRT atualizado.<br><strong>Linux</strong> Ubuntu 22.04 de 64 bits (x86-64).<br><br>Use um programa de áudio compatível com <strong>VST3 ou CLAP</strong>. O Pro Tools exige AAX.</p>
+</head><body><dialog id="macNotice" aria-labelledby="macTitle">
+<h2 id="macTitle" tabindex="-1" autofocus>Disponível somente para Windows e Linux</h2>
 <button type="button" id="macConfirm">Vou usar no Windows ou Linux</button>
 <button type="button" id="macDismiss">Acessar a área de membros</button>
 </dialog>
