@@ -180,6 +180,7 @@ h1{letter-spacing:.001em}
 #macNotice p{font:inherit;letter-spacing:normal;margin:0 0 16px;color:inherit}
 #macNotice .macOK{background:#eef2e4;border-radius:10px;padding:12px 14px;font-size:15px}
 #macNotice button{display:block;box-sizing:border-box;width:100%;min-height:46px;height:auto;white-space:normal;padding:12px 10px;border:0;border-radius:10px;background:#1e422e;color:white;font:700 15px/1.35 system-ui;cursor:pointer}
+#macNotice #macDismiss[hidden]{display:none}
 #macNotice #macDismiss{background:transparent;color:#264631;text-decoration:underline;margin-top:4px}
 #macNotice button:focus-visible{outline:3px solid #b8610a;outline-offset:2px}
 html:has(#macNotice[open]){overflow:hidden}
@@ -191,8 +192,8 @@ html:has(#macNotice[open]){overflow:hidden}
 <h2 id="macTitle" tabindex="-1" autofocus>O Maletomp ainda não está disponível para Mac</h2>
 <p id="macText">Se você usa apenas Mac, não compre o plugin. Isso inclui Macs com processador Intel ou Apple Silicon.</p>
 <p class="macOK" id="macSystems"><strong>Disponível para Windows e Linux</strong><br>Linux requer Ubuntu 22.04 de 64 bits. Formatos VST3 e CLAP. Sem suporte ao Pro Tools.</p>
-<button type="button" id="macConfirm">Vou usar no Windows ou Linux</button>
-<button type="button" id="macDismiss">Ver a página</button>
+<button type="button" id="macConfirm">Fechar e continuar navegando</button>
+<button type="button" id="macDismiss" hidden>Cancelar</button>
 </dialog>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
@@ -332,33 +333,30 @@ function setupMacNotice(){
  const box=document.getElementById('macNotice')
  if(!box||!box.showModal)return
  const yes=box.querySelector('#macConfirm'),no=box.querySelector('#macDismiss')
- let confirmed=false,pending=null
- function show(next){
-  pending=next
-  yes.textContent=next?'Uso Windows ou Linux · Continuar para a compra':'Vou usar no Windows ou Linux'
-  no.textContent=next?'Cancelar':'Ver a página'
-  box.showModal()
+ let buying=false
+ function show(purchase){
+  buying=purchase
+  yes.textContent=buying?'Uso Windows ou Linux · Continuar para a compra':'Fechar e continuar navegando'
+  no.hidden=!buying
+  if(!box.open)box.showModal()
  }
- box.oncancel=()=>{pending=null}
- no.onclick=()=>{pending=null;box.close()}
+ box.oncancel=e=>{if(!buying)e.preventDefault()}
+ no.onclick=()=>box.close()
  yes.onclick=()=>{
-  confirmed=true
-  const next=pending
-  pending=null
   box.close()
-  if(next)next.click()
+  if(buying)location.assign(checkoutURL)
  }
  for(const id of ['heroBuy','buy']){
   const button=document.getElementById(id)
   button.addEventListener('click',e=>{
    if(button.hash!=="#macNotice")return
-   if(confirmed){e.preventDefault();location.assign(checkoutURL);return}
    e.preventDefault()
    e.stopImmediatePropagation()
-   show(button)
+   show(true)
   },true)
  }
- show(null)
+ window.addEventListener('pageshow',e=>{if(e.persisted)show(false)})
+ show(false)
 }
 setupMacNotice()
 const cv=$('panel'),ctx=cv.getContext('2d'),c=$('comp'),g=$('gain'),images=[];
