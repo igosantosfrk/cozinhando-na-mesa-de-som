@@ -172,10 +172,28 @@ h1{letter-spacing:.001em}
 .price .systems{margin:17px 0 0;padding-top:15px;border-top:1px solid #29361838;color:#40492f}
 .price .systems b{color:#243415}
 @media(max-width:400px){.systems{font-size:13px}.systems b{font-size:15px}}
+
+#macNotice{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-height:90vh;max-height:90dvh;overflow:auto;padding:clamp(20px,5vw,32px);border:0;border-top:5px solid #ffb95d;border-radius:20px;background:#fffdf6;color:#172e22;text-align:left;box-shadow:0 22px 85px #0005;font:16px/1.48 system-ui,sans-serif;color-scheme:light}
+#macNotice::backdrop{background:rgba(9,20,14,.78)}
+#macNotice .macLabel{font:bold 12px/1.4 system-ui;letter-spacing:.12em;color:#774008;text-transform:uppercase}
+#macNotice h2{font:750 clamp(24px,5vw,30px)/1.1 system-ui;letter-spacing:-.04em;margin:12px 0;color:#172e22;text-transform:none}
+#macNotice p{font:inherit;letter-spacing:normal;margin:0 0 16px;color:inherit}
+#macNotice .macOK{background:#eef2e4;border-radius:10px;padding:12px 14px;font-size:15px}
+#macNotice button{display:block;box-sizing:border-box;width:100%;min-height:46px;height:auto;white-space:normal;padding:12px 10px;border:0;border-radius:10px;background:#1e422e;color:white;font:700 15px/1.35 system-ui;cursor:pointer}
+#macNotice #macDismiss{background:transparent;color:#264631;text-decoration:underline;margin-top:4px}
+#macNotice button:focus-visible{outline:3px solid #b8610a;outline-offset:2px}
+html:has(#macNotice[open]){overflow:hidden}
 </style>
 
 </head>
-<body>
+<body><dialog id="macNotice" aria-labelledby="macTitle" aria-describedby="macText macSystems">
+<div class="macLabel">Antes de comprar</div>
+<h2 id="macTitle" tabindex="-1" autofocus>O Maletomp ainda não está disponível para Mac</h2>
+<p id="macText">Se você usa apenas Mac, não compre o plugin. Isso inclui Macs com processador Intel ou Apple Silicon.</p>
+<p class="macOK" id="macSystems"><strong>Disponível para Windows e Linux</strong><br>Linux requer Ubuntu 22.04 de 64 bits. Formatos VST3 e CLAP. Sem suporte ao Pro Tools.</p>
+<button type="button" id="macConfirm">Vou usar no Windows ou Linux</button>
+<button type="button" id="macDismiss">Ver a página</button>
+</dialog>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -200,7 +218,7 @@ h1{letter-spacing:.001em}
 <p class="copy">Dê corpo à voz, à guitarra e à bateria com o som do nosso compressor valvulado. Ao girar o COMP, o ataque acelera até 10 vezes.</p>
 <div class="heroPrice"><strong>R$ 75</strong><span>pagamento único<br>até 2 computadores</span></div>
 <div class="systems" id="heroBuySystems"><b>Disponível apenas para Windows e Linux</b>Linux requer Ubuntu 22.04 de 64 bits.<br>Sem versão para macOS ou Pro Tools.</div>
-<div class="controls"><a class="btn amber" id="heroBuy" aria-describedby="heroBuySystems" href="https://pay.kiwify.com.br/RMPu5r3">Comprar por R$ 75 <svg><use href="#external"/></svg></a></div>
+<div class="controls"><a class="btn amber" id="heroBuy" aria-describedby="heroBuySystems" href="#macNotice">Comprar por R$ 75 <svg><use href="#external"/></svg></a></div>
 <div class="meta">Formatos <b></b> VST3 <b></b> CLAP</div>
 </div>
 <div class="visual">
@@ -224,7 +242,7 @@ h1{letter-spacing:.001em}
 <div class="cost"><strong>R$ 75</strong><span>à vista</span></div>
 <p><b>Pagamento único.</b><br>Acesso vitalício ao Maletomp.</p>
 <div class="systems" id="buySystems"><b>Disponível apenas para Windows e Linux</b>Linux requer Ubuntu 22.04 de 64 bits.<br>Sem versão para macOS ou Pro Tools.</div>
-<a class="btn amber" id="buy" aria-describedby="buySystems" href="https://pay.kiwify.com.br/RMPu5r3">Quero o Maletomp <svg><use href="#external"/></svg></a>
+<a class="btn amber" id="buy" aria-describedby="buySystems" href="#macNotice">Quero o Maletomp <svg><use href="#external"/></svg></a>
 <small id="saleState">Sem mensalidade ou renovação.</small></div>
 </div></section>
 <section id="como" class="paper texture">
@@ -273,7 +291,7 @@ function launchCampaign(){
  const start=Date.parse(opensAt),end=start+86400000
  if(!Number.isFinite(start))return
  const format=t=>new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}).format(t)+' (Brasília)'
- function cta(id,url,label,icon){const a=$(id);a.href=url;a.innerHTML=label+' <svg><use href="#'+icon+'"/></svg>'}
+ function cta(id,url,label,icon){const a=$(id);a.href=url===checkoutURL?"#macNotice":url;a.innerHTML=label+' <svg><use href="#'+icon+'"/></svg>'}
  const pad=n=>String(n).padStart(2,'0')
  let state=''
  function render(){
@@ -309,6 +327,40 @@ function launchCampaign(){
  for(const id of ['buy','heroBuy'])$(id).addEventListener('click',e=>{const was=state;render();if(was!==state)e.preventDefault()})
 }
 launchCampaign()
+
+function setupMacNotice(){
+ const box=document.getElementById('macNotice')
+ if(!box||!box.showModal)return
+ const yes=box.querySelector('#macConfirm'),no=box.querySelector('#macDismiss')
+ let confirmed=false,pending=null
+ function show(next){
+  pending=next
+  yes.textContent=next?'Uso Windows ou Linux · Continuar para a compra':'Vou usar no Windows ou Linux'
+  no.textContent=next?'Cancelar':'Ver a página'
+  box.showModal()
+ }
+ box.oncancel=()=>{pending=null}
+ no.onclick=()=>{pending=null;box.close()}
+ yes.onclick=()=>{
+  confirmed=true
+  const next=pending
+  pending=null
+  box.close()
+  if(next)next.click()
+ }
+ for(const id of ['heroBuy','buy']){
+  const button=document.getElementById(id)
+  button.addEventListener('click',e=>{
+   if(button.hash!=="#macNotice")return
+   if(confirmed){e.preventDefault();location.assign(checkoutURL);return}
+   e.preventDefault()
+   e.stopImmediatePropagation()
+   show(button)
+  },true)
+ }
+ show(null)
+}
+setupMacNotice()
 const cv=$('panel'),ctx=cv.getContext('2d'),c=$('comp'),g=$('gain'),images=[];
 let ready=0,gr=0,dry=false,fast=false,shortRel=false
 function paint(){
